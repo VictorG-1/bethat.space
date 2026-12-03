@@ -168,9 +168,7 @@ import vertivCafe from '../assets/projects/vertiv/Vertiv_Cafe-01-89ba0b42-5861-4
 import vertivCollab from '../assets/projects/vertiv/Vertiv_Collab-01-4796a669-1de8-4a73-aae3-7898a1e849cf.jpg';
 import vertivLounge from '../assets/projects/vertiv/Vertiv_Lounge_area_-6ac2d1e6-c887-4a3c-a4b7-e4f922de9974.jpg';
 import vertivOffice from '../assets/projects/vertiv/Vertiv_Office-02-7372b217-12d2-4035-b5a6-d7b762a68644.jpg';
-
 import orientalExterior from '../assets/projects/oriental/Oriental_Option-01-56d1a65a-e840-4b5f-836e-3aa5d363c0e3.jpg';
-
 /** Featured grid order — match by title + type (titles can repeat). */
 const FEATURED_PROJECTS = [
   { title: 'The Times Group', type: 'Corporate Office' },
