@@ -183,7 +183,7 @@ export function Leadership() {
 
       <section
         id="people"
-        className="explore-section people-section relative min-h-screen bg-black flex items-center"
+        className="explore-section people-section relative min-h-screen bg-black flex items-center overflow-hidden"
       >
         <div className="bts-shell relative z-10 w-full">
           <div className="people-intro mb-6 lg:mb-7">
