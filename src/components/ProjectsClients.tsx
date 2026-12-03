@@ -171,13 +171,6 @@ import vertivOffice from '../assets/projects/vertiv/Vertiv_Office-02-7372b217-12
 
 import orientalExterior from '../assets/projects/oriental/Oriental_Option-01-56d1a65a-e840-4b5f-836e-3aa5d363c0e3.jpg';
 
-import valmetReception from '../assets/projects/valmet/Valmet_Reception-01-f7a01b19-9c3f-465d-8321-a6fe7e973e2e.jpg';
-import valmetOffice01 from '../assets/projects/valmet/Valmet_Office-01-bc57e580-c1f5-404c-9a1c-18850dbb0064.jpg';
-import valmetOffice02 from '../assets/projects/valmet/Valmet_Office-02-88a04637-fee9-4eca-9b69-d9a5ebedc3a6.jpg';
-import valmetMeeting from '../assets/projects/valmet/Valmet_Meeting-01-c1cbc0ae-150e-4eb4-aa5f-dcb0843ddfb4.jpg';
-import valmetCabin from '../assets/projects/valmet/Valmet_Cabin-01-d9559d96-1c02-434d-b873-8c477e936927.jpg';
-import valmetWorkCafe from '../assets/projects/valmet/Valmet_Work_Cafe-01-b088a321-3d7c-4b0d-95a3-97beb4e26193.jpg';
-
 /** Featured grid order — match by title + type (titles can repeat). */
 const FEATURED_PROJECTS = [
   { title: 'The Times Group', type: 'Corporate Office' },
@@ -508,20 +501,6 @@ export function ProjectsClients() {
       location: 'Navi Mumbai, India',
       description: 'Mixed-use interiors for a confidential client in Navi Mumbai. Multiple programmes coordinated under one spatial identity.',
       images: [orientalExterior],
-    },
-    {
-      title: 'Confidential',
-      type: 'Workplace',
-      location: 'India',
-      description: 'Workplace interiors for a confidential client. Reception, offices, meeting, cabin, and work cafe designed as one cohesive environment.',
-      images: [
-        valmetReception,
-        valmetOffice01,
-        valmetOffice02,
-        valmetMeeting,
-        valmetCabin,
-        valmetWorkCafe,
-      ],
     },
   ];
 
