@@ -3,6 +3,7 @@ import { useRef, useState } from 'react';
 import kshitijImg from '../assets/people/Kshitij Sir.jpg.jpeg';
 import maithileeImg from '../assets/people/Maithilee Mam-04.png';
 import kaushikImg from '../assets/people/kaushik.png';
+import sarlaImg from '../assets/people/sarla-rao.jpg';
 import cultureBgVideo from '../assets/culture-bg.mp4';
 
 const PEOPLE = [
@@ -29,6 +30,14 @@ const PEOPLE = [
     image: kaushikImg,
     linkedin: 'https://www.linkedin.com/in/kaushik-joshi-8577551b2',
     instagram: 'https://www.instagram.com/kaushiksjoshi',
+  },
+  {
+    name: 'Sarla Rao',
+    designation: 'Director',
+    bio: 'With over two decades of experience across architecture and interior design, Sarla Rao blends design sensibility with conceptual clarity to create spaces with character and purpose. She will lead the P&L for Design Consultancy and Design+Build businesses across South India, driving regional growth and client partnerships.',
+    image: sarlaImg,
+    linkedin: 'https://www.linkedin.com/in/sarla-rao-031bb411',
+    instagram: 'https://www.instagram.com/sarlarao',
   },
 ];
 
@@ -198,7 +207,7 @@ export function Leadership() {
               </p>
             </div>
 
-            <div className="people-cards main-copy grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-start">
+            <div className="people-cards main-copy">
               {PEOPLE.map((person) => {
                 const isOpen = expandedName === person.name;
                 return (
@@ -209,62 +218,62 @@ export function Leadership() {
                     }`}
                   >
                     <div className="people-card__face relative">
-                      <div className="people-card__photo relative overflow-hidden bg-black">
+                      <div className="people-card__photo relative overflow-hidden">
                         <img
                           src={person.image}
                           alt={person.name}
-                          className="people-card__img absolute inset-0 w-full h-full object-cover object-top grayscale"
+                          className="people-card__img absolute inset-0 w-full h-full object-cover object-top"
                         />
-                        <div className="people-card__veil absolute inset-x-0 bottom-0" aria-hidden />
-                        <div
-                          className="people-card__red-rule absolute left-0 right-0 bottom-[28%] h-0.5 bg-red-600"
-                          aria-hidden
-                        />
+                        <div className="people-card__vignette" aria-hidden />
+                        <div className="people-card__veil" aria-hidden />
                       </div>
 
-                      <div className="people-card__meta absolute inset-x-0 bottom-0 z-10 flex flex-col justify-end">
+                      <div className="people-card__meta absolute inset-x-0 bottom-0 z-10">
                         <div className="people-card__meta-panel">
-                          <div className="people-card__meta-copy">
-                            <h4 className="people-card__name text-sm lg:text-base text-white font-bold leading-snug mb-1">
-                              {person.name}
-                            </h4>
-                            <p className="people-card__role text-white text-[11px] lg:text-xs font-medium leading-snug mb-2">
-                              {person.designation}
-                            </p>
+                          <div className="people-card__meta-row">
+                            <span className="people-card__accent" aria-hidden />
+                            <div className="people-card__meta-copy">
+                              <h4 className="people-card__name">{person.name}</h4>
+                              <p className="people-card__role">{person.designation}</p>
+                            </div>
                           </div>
 
-                          <div className="flex items-center justify-between gap-2">
-                            <div className="flex items-center gap-2">
-                              <a
-                                href={person.linkedin}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="people-card__social w-5 h-5 rounded-full border border-white/40 hover:border-red-600 hover:bg-red-600 flex items-center justify-center transition-all duration-300 group/social"
-                                aria-label={`${person.name} on LinkedIn`}
-                              >
-                                <Linkedin className="w-2.5 h-2.5 text-white transition-colors" />
-                              </a>
-                              <a
-                                href={person.instagram}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="people-card__social w-5 h-5 rounded-full border border-white/40 hover:border-red-600 hover:bg-red-600 flex items-center justify-center transition-all duration-300 group/social"
-                                aria-label={`${person.name} on Instagram`}
-                              >
-                                <Instagram className="w-2.5 h-2.5 text-white transition-colors" />
-                              </a>
+                          <div className="people-card__meta-actions">
+                            <div className="people-card__socials">
+                              {person.linkedin ? (
+                                <a
+                                  href={person.linkedin}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="people-card__social"
+                                  aria-label={`${person.name} on LinkedIn`}
+                                >
+                                  <Linkedin className="w-2.5 h-2.5" />
+                                </a>
+                              ) : null}
+                              {person.instagram ? (
+                                <a
+                                  href={person.instagram}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="people-card__social"
+                                  aria-label={`${person.name} on Instagram`}
+                                >
+                                  <Instagram className="w-2.5 h-2.5" />
+                                </a>
+                              ) : null}
                             </div>
 
                             {!isOpen ? (
                               <button
                                 type="button"
                                 onClick={() => toggleExpand(person.name)}
-                                className="people-card__more flex items-center gap-1.5 font-medium tracking-wide text-white hover:text-red-600 transition-colors duration-300"
+                                className="people-card__more"
                               >
-                                <span className="w-4 h-4 shrink-0 rounded-full border border-white inline-flex items-center justify-center transition-colors duration-300">
-                                  <Plus className="w-2 h-2" />
+                                <span className="people-card__more-icon">
+                                  <Plus className="w-2.5 h-2.5" />
                                 </span>
-                                <span className="whitespace-nowrap">Read More</span>
+                                <span>Read More</span>
                               </button>
                             ) : null}
                           </div>

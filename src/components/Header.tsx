@@ -1,7 +1,6 @@
 import {
   useState,
   useEffect,
-  useRef,
   useCallback,
   type TransitionEvent,
 } from 'react';
@@ -34,8 +33,6 @@ export function Header() {
   const [currentPath, setCurrentPath] = useState(() =>
     typeof window !== 'undefined' ? window.location.pathname : '/explore',
   );
-  const [isVisible, setIsVisible] = useState(true);
-  const lastScrollY = useRef(0);
 
   useEffect(() => {
     const mq = window.matchMedia(DESKTOP_NAV_MQ);
@@ -78,43 +75,6 @@ export function Header() {
     window.addEventListener('popstate', updatePath);
     return () => window.removeEventListener('popstate', updatePath);
   }, []);
-
-  useEffect(() => {
-    const getScrollTop = () => {
-      const main = document.querySelector('main');
-      if (main && main.scrollHeight > main.clientHeight + 1) {
-        return main.scrollTop;
-      }
-      return window.scrollY || document.documentElement.scrollTop || 0;
-    };
-
-    const handleScroll = () => {
-      const currentScrollY = getScrollTop();
-      const scrollingDown = currentScrollY > lastScrollY.current + 4;
-      const scrollingUp = currentScrollY < lastScrollY.current - 4;
-
-      if (currentScrollY <= 60) {
-        setIsVisible(true);
-      } else if (scrollingDown) {
-        setIsVisible(false);
-        closeMenu();
-      } else if (scrollingUp) {
-        setIsVisible(true);
-      }
-
-      lastScrollY.current = currentScrollY;
-    };
-
-    const main = document.querySelector('main');
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    main?.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      main?.removeEventListener('scroll', handleScroll);
-    };
-  }, [closeMenu]);
 
   const isSubPage = currentPath !== '/explore' && currentPath !== '/';
 
@@ -238,11 +198,7 @@ export function Header() {
 
   return (
     <>
-      <header
-        className={`fixed top-0 left-0 right-0 bg-black/50 backdrop-blur-md border-b border-white/10 z-50 transition-transform duration-300 ease-out will-change-transform ${
-          isVisible ? 'translate-y-0' : '-translate-y-full'
-        }`}
-      >
+      <header className="fixed top-0 left-0 right-0 bg-black/50 backdrop-blur-md border-b border-white/10 z-50">
         <div className="bts-shell w-full py-4 flex items-center gap-4 lg:gap-6">
           <button
             type="button"
@@ -327,19 +283,6 @@ export function Header() {
           </div>
         </div>
       </header>
-
-      {isSubPage && currentPath !== '/why-we-changed' ? (
-        <button
-          type="button"
-          onClick={handleBackToMain}
-          className="bts-back-main group"
-          aria-label="Back to main"
-        >
-          <span className="bts-back-main__accent" aria-hidden />
-          <ArrowLeft className="bts-back-main__icon" strokeWidth={1.75} aria-hidden />
-          <span className="bts-back-main__label">Back to Main</span>
-        </button>
-      ) : null}
 
       {/* Mobile: previous slide-in panel from the right */}
       {!isSubPage && !isDesktopNav && menuMounted && (
