@@ -3971,20 +3971,27 @@ main > section li,
   }
 }
 
-/* People only — 4-up portrait strip; plain white image bg */
+/* People — 1-up mobile, 2-up tablet, 4-up desktop; plain white image bg */
 .people-section .people-cards {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.75rem;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
   align-items: start;
+  width: 100%;
+  max-width: 26rem;
+  margin-left: auto;
+  margin-right: auto;
 }
 @media (min-width: 640px) {
   .people-section .people-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.15rem;
+    max-width: none;
   }
 }
 @media (min-width: 1024px) {
   .people-section .people-cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1.5rem;
   }
 }
@@ -4032,6 +4039,10 @@ main > section li,
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
+  /* Translucent black band behind name / role / actions */
+  background: rgba(0, 0, 0, 0.58);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
 }
 .people-section .people-card__meta-row {
   display: flex;
@@ -4064,25 +4075,42 @@ main > section li,
   min-height: 1.25rem;
 }
 .people-section .people-card__name {
-  margin: 0 0 0.2rem;
+  margin: 0 0 0.25rem;
   color: #fff;
-  font-size: 0.8125rem;
+  font-size: 1.05rem;
   font-weight: 700;
   line-height: 1.25;
 }
 .people-section .people-card__role {
   margin: 0;
-  color: rgba(255, 255, 255, 0.88) !important;
-  font-size: 0.625rem;
+  color: rgba(255, 255, 255, 0.9) !important;
+  font-size: 0.75rem;
   font-weight: 500;
   line-height: 1.35;
 }
-@media (min-width: 1024px) {
+.people-section .people-card__more {
+  font-size: 0.8125rem;
+}
+@media (min-width: 640px) {
   .people-section .people-card__name {
     font-size: 0.9375rem;
   }
   .people-section .people-card__role {
     font-size: 0.6875rem;
+  }
+  .people-section .people-card__more {
+    font-size: 0.75rem;
+  }
+}
+@media (min-width: 1024px) {
+  .people-section .people-card__name {
+    font-size: 0.875rem;
+  }
+  .people-section .people-card__role {
+    font-size: 0.625rem;
+  }
+  .people-section .people-card__more {
+    font-size: 0.75rem;
   }
 }
 .people-section .people-card__more {
@@ -4148,14 +4176,50 @@ main > section li,
 }
 
 /* Services dropdown: match People L/R inset; clear gap between paras */
+/* Services watermark (DC / DB / SC) — soft mark over darkened corner */
+.service-card__watermark {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 2;
+  padding: 1.1rem 1.25rem 2.5rem 2.75rem;
+  color: rgba(255, 255, 255, 0.38);
+  font-size: 5rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  background: radial-gradient(
+    ellipse 120% 110% at 100% 0%,
+    rgba(0, 0, 0, 0.55) 0%,
+    rgba(0, 0, 0, 0.28) 42%,
+    rgba(0, 0, 0, 0) 72%
+  );
+}
+@media (min-width: 1024px) {
+  .service-card__watermark {
+    padding: 1.35rem 1.5rem 3rem 3.25rem;
+    font-size: 6.25rem;
+  }
+}
+
 .service-card__open-title .people-card__name {
   padding-left: var(--people-pad-x);
   padding-right: var(--people-pad-x);
   box-sizing: border-box;
 }
+/* Open service card — one constant 2px red border around image + drop */
+[data-service-card].service-card--open,
+[data-service-card].people-card--open {
+  border-style: solid;
+  border-width: 2px;
+  border-color: #dc2626 !important;
+  box-shadow: 0 12px 32px rgba(220, 38, 38, 0.22);
+  box-sizing: border-box;
+}
 .service-card__drop {
-  /* Subtract 2px border so copy lines up with title / meta inset */
-  padding: var(--people-pad-y) calc(var(--people-pad-x) - 2px);
+  border: 0;
+  padding: var(--people-pad-y) var(--people-pad-x);
+  box-sizing: border-box;
 }
 .service-card__drop-para.people-card__bio {
   padding: 0;

@@ -170,7 +170,7 @@ export function Services() {
                   data-service-card
                   className={`people-card group relative flex flex-col bg-black border transition-all duration-500 ease-out ${
                     isOpen
-                      ? 'people-card--open border-red-600 overflow-visible'
+                      ? 'people-card--open service-card--open overflow-visible'
                       : 'border-white/10 hover:border-red-600/50 overflow-hidden'
                   }`}
                   style={isOpen ? { zIndex: 20 } : undefined}
@@ -189,7 +189,7 @@ export function Services() {
                         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent pointer-events-none" />
                       )}
 
-                      <div className="absolute top-6 right-6 text-white/30 text-[80px] lg:text-[100px] font-bold leading-none pointer-events-none select-none z-[1]">
+                      <div className="service-card__watermark pointer-events-none select-none">
                         {service.watermark}
                       </div>
                     </div>
@@ -231,7 +231,7 @@ export function Services() {
                       ref={(node) => {
                         dropRefs.current[index] = node;
                       }}
-                      className="service-card__drop people-card__bio-panel relative border-2 border-red-600 bg-white animate-in fade-in slide-in-from-top-1 duration-300"
+                      className="service-card__drop people-card__bio-panel relative bg-white animate-in fade-in slide-in-from-top-1 duration-300"
                       style={{ marginTop: '-66.666%', zIndex: 30 }}
                     >
                       {service.paragraphs.map((para, pi) => (
