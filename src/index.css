@@ -4176,6 +4176,20 @@ main > section li,
 }
 
 /* Services dropdown: match People L/R inset; clear gap between paras */
+/* Services images — same darker look open or closed */
+.services-cards .people-card__img {
+  filter: grayscale(1) brightness(0.72);
+}
+.service-card__shade {
+  z-index: 1;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.82) 0%,
+    rgba(0, 0, 0, 0.45) 45%,
+    rgba(0, 0, 0, 0.22) 100%
+  );
+}
+
 /* Services watermark (DC / DB / SC) — soft mark over darkened corner */
 .service-card__watermark {
   position: absolute;
@@ -4183,7 +4197,7 @@ main > section li,
   right: 0;
   z-index: 2;
   padding: 1.1rem 1.25rem 2.5rem 2.75rem;
-  color: rgba(255, 255, 255, 0.38);
+  color: rgba(255, 255, 255, 0.64);
   font-size: 5rem;
   font-weight: 700;
   line-height: 1;
@@ -4199,6 +4213,18 @@ main > section li,
   .service-card__watermark {
     padding: 1.35rem 1.5rem 3rem 3.25rem;
     font-size: 6.25rem;
+  }
+}
+
+/* Open card: only the top third of the image is visible, so shrink the mark to fit */
+.service-card__watermark--open {
+  padding: 0.5rem 0.85rem 0.75rem 1.5rem;
+  font-size: 2.5rem;
+}
+@media (min-width: 1024px) {
+  .service-card__watermark--open {
+    padding: 0.6rem 1rem 0.9rem 1.75rem;
+    font-size: 3rem;
   }
 }
 

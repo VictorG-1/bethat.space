@@ -185,11 +185,13 @@ export function Services() {
                         }`}
                       />
 
-                      {!isOpen && (
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent pointer-events-none" />
-                      )}
+                      <div className="service-card__shade absolute inset-0 pointer-events-none" aria-hidden />
 
-                      <div className="service-card__watermark pointer-events-none select-none">
+                      <div
+                        className={`service-card__watermark pointer-events-none select-none ${
+                          isOpen ? 'service-card__watermark--open' : ''
+                        }`}
+                      >
                         {service.watermark}
                       </div>
                     </div>
