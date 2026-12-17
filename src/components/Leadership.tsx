@@ -45,8 +45,8 @@ const PEOPLE = [
     designation: 'Director – Projects',
     bio: 'With over two decades of experience in construction and project management, Mohan brings a strong client-centric approach and deep expertise in project execution. He will lead end-to-end project delivery, translating design intent into tangible spaces while driving quality, cost efficiency and timely execution to ensure a seamless client experience.',
     image: mohanImg,
-    linkedin: '',
-    instagram: '',
+    linkedin: 'https://www.linkedin.com/in/mohan-thorwat-4768a1250',
+    instagram: 'https://www.instagram.com/mohanthorwat',
   },
 ];
 
