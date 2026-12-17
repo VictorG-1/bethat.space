@@ -4,6 +4,7 @@ import kshitijImg from '../assets/people/Kshitij Sir.jpg.jpeg';
 import maithileeImg from '../assets/people/Maithilee Mam-04.png';
 import kaushikImg from '../assets/people/kaushik.png';
 import sarlaImg from '../assets/people/sarla-rao.jpg';
+import mohanImg from '../assets/people/mohan-thorwat.png';
 import cultureBgVideo from '../assets/culture-bg.mp4';
 
 const PEOPLE = [
@@ -38,6 +39,14 @@ const PEOPLE = [
     image: sarlaImg,
     linkedin: 'https://www.linkedin.com/in/sarla-rao-031bb411',
     instagram: 'https://www.instagram.com/sarlarao',
+  },
+  {
+    name: 'Mohan Thorwat',
+    designation: 'Director – Projects',
+    bio: 'With over two decades of experience in construction and project management, Mohan brings a strong client-centric approach and deep expertise in project execution. He will lead end-to-end project delivery, translating design intent into tangible spaces while driving quality, cost efficiency and timely execution to ensure a seamless client experience.',
+    image: mohanImg,
+    linkedin: '',
+    instagram: '',
   },
 ];
 

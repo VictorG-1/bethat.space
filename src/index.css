@@ -3971,7 +3971,7 @@ main > section li,
   }
 }
 
-/* People — 1-up mobile, 2-up tablet, 4-up desktop; plain white image bg */
+/* People — 1-up mobile, 2-up tablet, 5-up desktop */
 .people-section .people-cards {
   display: grid;
   grid-template-columns: 1fr;
@@ -3991,8 +3991,8 @@ main > section li,
 }
 @media (min-width: 1024px) {
   .people-section .people-cards {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 1.5rem;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1rem;
   }
 }
 .people-section .people-card {
@@ -4104,13 +4104,13 @@ main > section li,
 }
 @media (min-width: 1024px) {
   .people-section .people-card__name {
-    font-size: 0.875rem;
+    font-size: 0.78rem;
   }
   .people-section .people-card__role {
-    font-size: 0.625rem;
+    font-size: 0.58rem;
   }
   .people-section .people-card__more {
-    font-size: 0.75rem;
+    font-size: 0.7rem;
   }
 }
 .people-section .people-card__more {
